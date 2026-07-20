@@ -1,0 +1,20 @@
+{
+  "name": "bojun-vvibe",
+  "interface": {
+    "displayName": "Bojun Vvibe"
+  },
+  "plugins": [
+    {
+      "name": "kusto-chart",
+      "source": {
+        "source": "local",
+        "path": "./plugins/kusto-chart"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

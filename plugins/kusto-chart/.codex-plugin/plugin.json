@@ -1,0 +1,34 @@
+{
+  "name": "kusto-chart",
+  "version": "0.1.0+codex.20260720062745",
+  "description": "Run read-only Azure Data Explorer queries and automatically visualize chartable results.",
+  "author": {
+    "name": "Bojun Chai"
+  },
+  "license": "MIT",
+  "keywords": [
+    "kusto",
+    "adx",
+    "kql",
+    "charts",
+    "telemetry"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Kusto Chart",
+    "shortDescription": "Query ADX and inspect interactive charts.",
+    "longDescription": "Executes read-only KQL through the signed-in Azure CLI session and automatically renders time-series results with hover details, a synchronized crosshair, and selectable series.",
+    "developerName": "Bojun Chai",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Run this Kusto query and chart the trend.",
+      "Show this ADX result as an interactive time series.",
+      "Compare Kusto series with hover details."
+    ]
+  },
+  "mcpServers": "./.mcp.json"
+}

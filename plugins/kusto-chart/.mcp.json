@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kusto-chart": {
+      "command": "/bin/bash",
+      "args": ["scripts/run-server.sh"],
+      "cwd": ".",
+      "env": {
+        "KUSTO_DEFAULT_CLUSTER": "https://compliantsydney.eastus.kusto.windows.net",
+        "KUSTO_DEFAULT_DATABASE": "CompliantSydneyLogs"
+      }
+    }
+  }
+}
