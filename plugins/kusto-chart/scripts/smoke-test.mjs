@@ -15,7 +15,7 @@ const transport = new StdioClientTransport({
   command: process.execPath,
   args: [serverEntry],
 });
-const client = new Client({ name: "kusto-chart-smoke-test", version: "0.1.0" });
+const client = new Client({ name: "kusto-chart-smoke-test", version: "0.1.1" });
 
 try {
   await client.connect(transport);
@@ -41,9 +41,16 @@ try {
   });
   assert.equal(resource.contents[0].mimeType, "text/html;profile=mcp-app");
   assert.match(resource.contents[0].text, /<svg id="chart"/);
+  assert.match(
+    resource.contents[0].text,
+    /<svg id="chart"[^>]+aria-labelledby="title"[^>]+aria-describedby="svgDescription"/,
+  );
+  assert.doesNotMatch(resource.contents[0].text, /<title id="svgTitle"/);
   assert.match(resource.contents[0].text, /<details id="queryDetails"/);
   assert.match(resource.contents[0].text, /<summary>Query<\/summary>/);
   assert.match(resource.contents[0].text, /marker-contrast-halo/);
+  assert.match(resource.contents[0].text, /const tooltipEntries = visible/);
+  assert.match(resource.contents[0].text, /left\.y - right\.y/);
   assert.match(resource.contents[0].text, /KustoChartMcpApp/);
   assert.doesNotMatch(resource.contents[0].text, /openai:set_globals/);
   assert.doesNotMatch(resource.contents[0].text, /window\.openai\.toolOutput/);

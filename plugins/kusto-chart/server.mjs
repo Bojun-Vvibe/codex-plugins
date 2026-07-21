@@ -15,7 +15,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const WIDGET_URI = "ui://kusto-chart/interactive-chart.html";
 const KUSTO_TOKEN_RESOURCE = "https://kusto.kusto.windows.net";
 const DEFAULT_CLUSTER =

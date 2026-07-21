@@ -1,6 +1,6 @@
 {
   "name": "kusto-chart-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Local MCP Apps server for interactive Azure Data Explorer charts.",
@@ -8,7 +8,8 @@
     "build:server": "node scripts/build-server.mjs",
     "build:widget": "node scripts/build-widget.mjs",
     "start": "node server.mjs",
-    "test": "node scripts/build-widget.mjs --check && node scripts/smoke-test.mjs"
+    "test": "node scripts/build-widget.mjs --check && node scripts/smoke-test.mjs",
+    "test:widget": "node scripts/widget-browser-test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "1.0.1",

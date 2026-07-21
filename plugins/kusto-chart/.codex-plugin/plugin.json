@@ -1,6 +1,6 @@
 {
   "name": "kusto-chart",
-  "version": "0.1.0+codex.20260720062745",
+  "version": "0.1.1+codex.20260721021156",
   "description": "Run read-only Azure Data Explorer queries and automatically visualize chartable results.",
   "author": {
     "name": "Bojun Chai"

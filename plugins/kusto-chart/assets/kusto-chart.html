@@ -423,8 +423,7 @@
     <section id="chartSection" hidden aria-labelledby="title">
       <div id="legend" class="legend" role="group" aria-label="Toggle data series"></div>
       <div id="chartWrap" class="chart-wrap">
-        <svg id="chart" class="chart" role="img" aria-labelledby="svgTitle svgDescription">
-          <title id="svgTitle">Kusto time series</title>
+        <svg id="chart" class="chart" role="img" aria-labelledby="title" aria-describedby="svgDescription">
           <desc id="svgDescription">Interactive line chart. Move the pointer across the plot to inspect values at each UTC timestamp.</desc>
         </svg>
         <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
@@ -539,7 +538,6 @@ globalThis.KustoChartMcpApp = { App: oc };
         chartWrap: document.getElementById('chartWrap'),
         chart: document.getElementById('chart'),
         tooltip: document.getElementById('tooltip'),
-        svgTitle: document.getElementById('svgTitle'),
         svgDescription: document.getElementById('svgDescription'),
         keyboardSummary: document.getElementById('keyboardSummary'),
         tableSection: document.getElementById('tableSection'),
@@ -691,7 +689,6 @@ globalThis.KustoChartMcpApp = { App: oc };
         const title = chart && chart.title ? String(chart.title) : 'Kusto query result';
         elements.title.textContent = title;
         document.title = title;
-        elements.svgTitle.textContent = title;
         elements.header.hidden = false;
         elements.meta.replaceChildren();
 
@@ -877,9 +874,8 @@ globalThis.KustoChartMcpApp = { App: oc };
         elements.chart.setAttribute('width', width);
         elements.chart.setAttribute('height', height);
 
-        const existingTitle = elements.svgTitle;
         const existingDescription = elements.svgDescription;
-        elements.chart.replaceChildren(existingTitle, existingDescription);
+        elements.chart.replaceChildren(existingDescription);
 
         const allX = state.timestamps;
         let xMinimum = allX[0];
@@ -1049,11 +1045,25 @@ globalThis.KustoChartMcpApp = { App: oc };
         state.selectionLayer.replaceChildren();
 
         const visible = state.series.filter((entry) => state.enabled.has(entry.id));
+        const tooltipEntries = visible
+          .map((entry) => {
+            const value = entry.valueByX.has(timestamp) ? entry.valueByX.get(timestamp) : null;
+            return {
+              entry,
+              value,
+              y: value === null || !Number.isFinite(value) ? null : yPosition(value)
+            };
+          })
+          .sort((left, right) => {
+            const leftHasPosition = Number.isFinite(left.y);
+            const rightHasPosition = Number.isFinite(right.y);
+            if (leftHasPosition !== rightHasPosition) return leftHasPosition ? -1 : 1;
+            if (leftHasPosition && left.y !== right.y) return left.y - right.y;
+            return left.entry.id - right.entry.id;
+          });
         const candidates = [];
-        visible.forEach((entry) => {
-          const value = entry.valueByX.has(timestamp) ? entry.valueByX.get(timestamp) : null;
-          if (value === null || !Number.isFinite(value)) return;
-          const y = yPosition(value);
+        tooltipEntries.forEach(({ entry, y }) => {
+          if (!Number.isFinite(y)) return;
           candidates.push(y);
           const halo = makeMarker(entry.shape, x, y, 6, 'var(--bg)', 'selection-halo');
           halo.setAttribute('stroke-width', '4');
@@ -1067,8 +1077,7 @@ globalThis.KustoChartMcpApp = { App: oc };
         time.textContent = formatUtcExact(timestamp);
         elements.tooltip.appendChild(time);
 
-        visible.forEach((entry) => {
-          const value = entry.valueByX.has(timestamp) ? entry.valueByX.get(timestamp) : null;
+        tooltipEntries.forEach(({ entry, value }) => {
           const row = document.createElement('div');
           row.className = 'tooltip-row';
           row.style.setProperty('--series-color', entry.color);
@@ -1278,7 +1287,7 @@ globalThis.KustoChartMcpApp = { App: oc };
       }
 
       const app = new App(
-        { name: 'Kusto Chart', version: '0.1.0' },
+        { name: 'Kusto Chart', version: '0.1.1' },
         {},
         { autoResize: true }
       );

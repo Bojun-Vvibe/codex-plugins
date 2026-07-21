@@ -27142,7 +27142,7 @@ class StdioServerTransport {
 }
 
 // server.mjs
-var VERSION = "0.1.0";
+var VERSION = "0.1.1";
 var WIDGET_URI = "ui://kusto-chart/interactive-chart.html";
 var KUSTO_TOKEN_RESOURCE = "https://kusto.kusto.windows.net";
 var DEFAULT_CLUSTER = process.env.KUSTO_DEFAULT_CLUSTER ?? "https://compliantsydney.eastus.kusto.windows.net";
